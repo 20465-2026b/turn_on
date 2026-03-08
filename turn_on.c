@@ -25,15 +25,28 @@ int main()
  */
 void print_binary(unsigned long a)
 {
+	unsigned long mask; /* Auxillary to extract bit*/
+	int i;
 	
+	mask = 1 <<((sizeof(long)*(INTINDEXLEN+1))-1);
+	i= (sizeof(long)*(INTINDEXLEN+1));
+	
+	for ( ; i > 0; --i)
+	{
+		if (num & mask)
+			printf("1");
+		else
+			printf("0");
+		mask >>= 1;
+	}
 }
 
 /* Description:
  * 
- *
+ * 
  * Algorithm:
  * 1. 
- *
+ * 
  * Assumptions:
  * - 
  */
