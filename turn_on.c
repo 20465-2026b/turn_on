@@ -97,8 +97,8 @@ int is_turn_on(unsigned long num, int bit_pos)
 	unsigned long mask; /* Bitmask with the bit position set to 1 */
 
 	mask = 1 << (bit_pos - 1);
-	return 1;
-	
+	if((num & mask) != 0)
+		return 1;
 	
 	return 0;
 }
