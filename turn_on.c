@@ -19,12 +19,17 @@ int main()
 	print_binary(num);
 	printf("\n");
 	
-	set_num = turn_on(num, SELECTED_BIT);
+	if(is_turn_on(num, SELECTED_BIT))
+		printf("In the decimal number %lu, the %d bit is already turn on.\nTherefore, there is no change.\n", num, SELECTED_BIT);
+	else
+	{
+		set_num = turn_on(num, SELECTED_BIT);
 	
-	printf("The decimal number after setting the %d bit: %11lu\n", SELECTED_BIT, set_num);
-	printf("The binar number as received after setting the %d bit: ", SELECTED_BIT);
-	print_binary(num);
-	printf("\n");
+		printf("The decimal number after setting the %d bit: %11lu\n", SELECTED_BIT, set_num);
+		printf("The binar number as received after setting the %d bit: ", SELECTED_BIT);
+		print_binary(num);
+		printf("\n");	
+	}
 	
 	return 0;
 }
@@ -76,4 +81,24 @@ long turn_on(unsigned long num, int bit_pos)
 	
 	
 	return set_num;
+}
+
+/* Description:
+ * 
+ * 
+ * Algorithm:
+ * 1. 
+ * 
+ * Assumptions:
+ * - 
+ */
+int is_turn_on(unsigned long num, int bit_pos)
+{
+	unsigned long mask; /* Bitmask with the bit position set to 1 */
+
+	mask = 1 << (bit_pos - 1);
+	return 1;
+	
+	
+	return 0;
 }

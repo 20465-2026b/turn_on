@@ -6,3 +6,4 @@
 
 void print_binary(unsigned long a);
 long turn_on(unsigned long num, int bit_pos);
+int is_turn_on(unsigned long num, int bit_pos);
