@@ -8,8 +8,23 @@
 
 int main()
 {
-	unsigned long num; /* Number input */
+	unsigned long int num; /* Number input */
+	unsigned long int set_num; /* The decimal number after setting the SELECTED_BIT bit to 1*/
+	printf("--------------------\n");
 	
+	printf("Please enter a number between 0 to 4294967295: \n");
+	scanf("%lu", &num);
+	printf("The original decimal number as received: %15lu\n", num);
+	printf("The original binar number as received:                 ");
+	print_binary(num);
+	printf("\n");
+	
+	set_num = turn_on(num, SELECTED_BIT);
+	
+	printf("The decimal number after setting the %d bit: %11lu\n", SELECTED_BIT, set_num);
+	printf("The binar number as received after setting the %d bit: ", SELECTED_BIT);
+	print_binary(num);
+	printf("\n");
 	
 	return 0;
 }
@@ -23,13 +38,13 @@ int main()
  * Assumptions:
  * - 
  */
-void print_binary(unsigned long a)
+void print_binary(unsigned long num)
 {
 	unsigned long mask; /* Auxillary to extract bit*/
 	int i;
 	
-	mask = 1 <<((sizeof(long)*(INTINDEXLEN+1))-1);
-	i= (sizeof(long)*(INTINDEXLEN+1));
+	mask = 1 <<((sizeof(long)*INTINDEXLEN)-1);
+	i= (sizeof(long)*INTINDEXLEN);
 	
 	for ( ; i > 0; --i)
 	{
@@ -50,13 +65,15 @@ void print_binary(unsigned long a)
  * Assumptions:
  * - 
  */
- long turn_on(unsigned long num, int bit_pos)
- {
- 	unsigned long mask; /* Bitmask with the bit position set to 1 */
- 	unsigned long set_num;
- 	
-	musk = 1 << (bit_pos - 1);
-	set_num = 0;
- 	
- 	return num;
- }
+long turn_on(unsigned long num, int bit_pos)
+{
+	unsigned long mask; /* Bitmask with the bit position set to 1 */
+	unsigned long set_num; /* The decimal number after setting the bit_pos bit to 1*/
+
+	mask = 1 << (bit_pos - 1);
+	set_num = num;
+	
+	
+	
+	return set_num;
+}
