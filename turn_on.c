@@ -12,9 +12,9 @@ int main()
 	unsigned long int set_num; /* The decimal number after setting the SELECTED_BIT bit to 1*/
 	printf("--------------------\n");
 	
-	printf("Please enter a number between 0 to 4294967295: \n");
+	printf("Please enter a number between 0 to %lu: \n", MAX_VALUE);
 	scanf("%lu", &num);
-	printf("The original decimal number as received: %15lu\n", num);
+	printf("The original decimal number as received: %46lu\n", num);
 	printf("The original binar number as received:                 ");
 	print_binary(num);
 	printf("\n");
@@ -25,9 +25,9 @@ int main()
 	{
 		set_num = turn_on(num, SELECTED_BIT);
 	
-		printf("The decimal number after setting the %d bit: %11lu\n", SELECTED_BIT, set_num);
+		printf("The decimal number after setting the %d bit: %42lu\n", SELECTED_BIT, set_num);
 		printf("The binar number as received after setting the %d bit: ", SELECTED_BIT);
-		print_binary(num);
+		print_binary(set_num);
 		printf("\n");	
 	}
 	
@@ -76,9 +76,7 @@ long turn_on(unsigned long num, int bit_pos)
 	unsigned long set_num; /* The decimal number after setting the bit_pos bit to 1*/
 
 	mask = 1 << (bit_pos - 1);
-	set_num = num;
-	
-	
+	set_num = num | mask;
 	
 	return set_num;
 }
