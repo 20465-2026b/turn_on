@@ -132,10 +132,7 @@ long turn_on(long int num, int bit_pos)
  */
 int is_turn_on(long int num, int bit_pos)
 {
-	long int mask; /* Bitmask with the bit position set to 1 */
-
-	mask = 1 << (bit_pos - 1);
-	if((num & mask) != 0)
+	if(num == turn_on(num, bit_pos))
 		return 1;
 	
 	return 0;
