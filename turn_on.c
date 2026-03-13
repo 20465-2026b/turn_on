@@ -31,7 +31,7 @@ int main()
 	}
 		
 	printf("The original decimal number as received: %47ld\n", num);
-	printf("The original binary number as received:                 ");
+	printf("%-56s", "The original binary number as received:");
 	print_binary(num);
 	printf("\n");
 	
