@@ -1,0 +1,12 @@
+--------------------
+The program receives a long integer and checks the state of the 17 bit. 
+In case the bit is off, the program turns the bit on.
+
+Please enter a number between -2147483648 to 2147483647: 
+The input:
+-2147418112
+
+The original decimal number as received:                                     -2147418112
+The original binary number as received:                 10000000000000010000000000000000
+In the decimal number -2147418112, the 17 bit is already turn on.
+Therefore, there is no change.

@@ -1,0 +1,10 @@
+--------------------
+The program receives a long integer and checks the state of the 17 bit. 
+In case the bit is off, the program turns the bit on.
+
+Please enter a number between -2147483648 to 2147483647: 
+The input:
+2147483648
+
+Error: The number you entered is way too large or too small.
+Goodbye.
