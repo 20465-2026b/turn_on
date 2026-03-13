@@ -104,9 +104,6 @@ void print_binary(long int num)
  * 1. Create a mask by shifting 1 to the left to the bit position.
  * 2. Perform a bitwise OR between the original number and the mask.
  * 3. Return the modified long integer.
- * 
- * Assumptions:
- * - 
  */
 long turn_on(long int num, int bit_pos)
 {
@@ -123,12 +120,8 @@ long turn_on(long int num, int bit_pos)
  * Checks if a specific bit position is currently set to 1.
  * 
  * Algorithm:
- * 1. Create a mask by shifting 1 to the left to the bit position.
- * 2. Use bitwise AND to isolate the bit.
+ * 1. Use turn_on function to isolate the bit.
  * 3. Return 1 if the bit is set, 0 otherwise.
- * 
- * Assumptions:
- * - 
  */
 int is_turn_on(long int num, int bit_pos)
 {
