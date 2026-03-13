@@ -30,7 +30,7 @@ int main()
 		return -1;
 	}
 		
-	printf("The original decimal number as received: %53ld\n", num);
+	printf("The original decimal number as received: %47ld\n", num);
 	printf("The original binary number as received:                 ");
 	print_binary(num);
 	printf("\n");
@@ -43,7 +43,7 @@ int main()
 	{
 		set_num = turn_on(num, SELECTED_BIT);
 	
-		printf("The decimal number after setting the %d bit: %49ld\n", SELECTED_BIT, set_num);
+		printf("The decimal number after setting the %d bit: %43ld\n", SELECTED_BIT, set_num);
 		printf("The binary number as received after setting the %d bit: ", SELECTED_BIT);
 		print_binary(set_num);
 		printf("\n");	
@@ -58,8 +58,7 @@ int main()
  * Algorithm:
  * 1. Manually print the sign bit (1 for negative, 0 for positive).
  * 2. Initialize a mask at the bit position just below the sign bit.
- * 3. Add spaces every 4 bits for readability.
- * 4. Loop through bits, printing '1' if (num & mask) is true, otherwise '0'.
+ * 3. Loop through bits, printing '1' if (num & mask) is true, otherwise '0'.
  */
 void print_binary(long int num)
 {
@@ -81,10 +80,6 @@ void print_binary(long int num)
 	
 	for ( ; i > 0; --i)
 	{
-		if ((i % 4) == 0)
-		{
-			printf(" ");
-		}
 		if (num & mask)
 		{
 			printf("1");
