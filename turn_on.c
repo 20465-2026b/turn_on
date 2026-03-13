@@ -133,6 +133,7 @@ int is_turn_on(long int num, int bit_pos)
  * Algorithm:
  * 1. Convert string to long using strtol.
  * 2. Checks the following criteria:
+ * -  Reject leading whitespace (trailing newline is allowed). 
  * -  Check for non-numeric characters.
  * -  Check errno for ERANGE (overflow/underflow) during conversion.
  * 3. Store the valid result in the pointer provided and return success.
@@ -141,7 +142,14 @@ int safe_convert_to_long(const char *input_str, long *result)
 {
 	char *endptr; /* Pointer used to detect invalid characters in input */
 	long int num; /* Stores the final valid number after conversion */
-
+	
+	if (isspace((unsigned char)input_str[0]))
+	{
+		printf("Error: Leading whitespace is not allowed.\n");
+		return 0;
+	}
+	/* Cast to unsigned char to safely handle non-ASCII characters and prevent crashes */
+	
 	errno = 0; 
 	num = strtol(input_str, &endptr, 10);
 
@@ -153,7 +161,7 @@ int safe_convert_to_long(const char *input_str, long *result)
 
 	if (*endptr != '\n' && *endptr != '\0')
 	{
-		printf("Error: Your input contains invalid characters (e.g. letters).\n");
+		printf("Error: Your input contains invalid characters (e.g. letters, whitespace etc.).\n");
 		return 0;
 	}
 
